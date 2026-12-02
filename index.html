@@ -608,7 +608,9 @@
     margin-top: 44px;
   }
   .tool-card {
-    background: var(--surface);
+    background: rgba(19, 26, 61, .66);               /* was opaque --surface; a touch of transparency */
+    backdrop-filter: blur(12px);                      /* frosted-glass: keeps text crisp over the bg video */
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 28px 26px 24px;
