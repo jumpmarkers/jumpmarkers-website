@@ -119,7 +119,7 @@
           <label for="size">Size</label>
           <select id="size">
             <option value="a4">A4</option>
-            <option value="letter">US Letter</option>
+            <option value="letter" selected>US Letter</option>
             <option value="legal">US Legal</option>
           </select>
         </div>
@@ -135,16 +135,16 @@
       <div class="grp">
         <span class="grp-lbl" id="count-lbl">Staves per page</span>
         <div class="row">
-          <input type="range" id="count" min="1" max="24" value="10">
-          <span class="val" id="count-val">10</span>
+          <input type="range" id="count" min="1" max="24" value="8">
+          <span class="val" id="count-val">8</span>
         </div>
       </div>
 
       <div class="grp" id="spacing-grp">
         <span class="grp-lbl">Staff line spacing (size)</span>
         <div class="row">
-          <input type="range" id="gap" min="1" max="6" step="0.1" value="2.2">
-          <span class="val" id="gap-val">2.2 mm</span>
+          <input type="range" id="gap" min="1" max="6" step="0.1" value="3.2">
+          <span class="val" id="gap-val">3.2 mm</span>
         </div>
         <div class="hint">Bigger spacing = larger, easier-to-write staves.</div>
       </div>
@@ -162,16 +162,16 @@
         </div>
         <div class="row">
           <label for="weight">Thickness</label>
-          <input type="range" id="weight" min="0.1" max="1" step="0.05" value="0.3">
-          <span class="val" id="weight-val">0.30 mm</span>
+          <input type="range" id="weight" min="0.1" max="1" step="0.05" value="0.2">
+          <span class="val" id="weight-val">0.20 mm</span>
         </div>
       </div>
 
       <div class="grp">
         <span class="grp-lbl">Margin</span>
         <div class="row">
-          <input type="range" id="margin" min="5" max="30" value="14">
-          <span class="val" id="margin-val">14 mm</span>
+          <input type="range" id="margin" min="5" max="30" value="20">
+          <span class="val" id="margin-val">20 mm</span>
         </div>
       </div>
 
@@ -200,8 +200,8 @@
   var $ = function(id){ return document.getElementById(id); };
   var SIZES = { a4:[210,297], letter:[215.9,279.4], legal:[215.9,355.6] };
   var LINES = { staff:5, tab:6, ruled:1 };
-  var state = { type:'staff', size:'a4', orient:'portrait', count:10, gap:2.2,
-                color:'#222222', opacity:100, weight:0.3, margin:14, numbers:false };
+  var state = { type:'staff', size:'letter', orient:'portrait', count:8, gap:3.2,
+                color:'#222222', opacity:100, weight:0.2, margin:20, numbers:false };
 
   function pageDims(){
     var d = SIZES[state.size];
