@@ -1321,6 +1321,30 @@
   track.addEventListener('touchstart', e => onPointerDown(e.touches[0].clientX), { passive: true });
   document.addEventListener('touchmove', e => { if (touching) onPointerMove(e.touches[0].clientX); }, { passive: true });
   document.addEventListener('touchend', onPointerUp);
+
+  // ── Mouse-wheel → horizontal scroll (only while hovering the strip) ──
+  // Freezes the CSS marquee, moves the strip sideways with the wheel, and
+  // resumes the auto-scroll shortly after the wheel stops.
+  let wheelTimer = null;
+  track.addEventListener('wheel', e => {
+    if (dragActive) return;                 // a pointer drag owns the strip
+    e.preventDefault();                     // keep the page from scrolling vertically
+    cancelMomentum();
+    if (wheelTimer === null) {              // first tick of a gesture → freeze CSS anim at current spot
+      dragX = getTranslateX();
+      inner.style.animation = 'none';
+      inner.style.transform = `translateX(${dragX}px)`;
+    }
+    // use the dominant axis; normalise line/page delta modes to pixels
+    let d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (e.deltaMode === 1) d *= 16;         // lines → px
+    else if (e.deltaMode === 2) d *= track.clientWidth; // pages → px
+    dragX -= d;                             // scroll down/right → strip moves left
+    wrapX();
+    inner.style.transform = `translateX(${dragX}px)`;
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => { wheelTimer = null; resumeCSS(); }, 220);
+  }, { passive: false });
 })();
 
 // ── Canvas frame-cache scrubbing (Apple-style) ───────
