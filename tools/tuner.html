@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>if (localStorage.getItem('ga_opt_out')) window['ga-disable-G-H1167STKMG'] = true;</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H1167STKMG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-H1167STKMG');
+    gtag('event', 'tool_view', { tool_name: 'tuner', section: 'free_tools' });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Guitar &amp; Bass Tuner · JumpMarkers Free Tools</title>
+  <meta name="description" content="Free online chromatic tuner for guitar and bass. Uses your microphone with real-time pitch detection — needle meter, note name, cents and per-string targets. No ads, no account.">
+  <link rel="canonical" href="https://jumpmarkers.com/tools/tuner.html">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Josefin+Sans:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0d1130; --bg2:#0a0e25; --surface:#131a3d; --border:#263370;
+      --text:#e8eaf6; --muted:#6c7ab8; --gold:#deb887; --gold-lt:#e8c99e; --accent2:#00e5ff;
+      --disp:'Josefin Sans',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'DM Mono',ui-monospace,monospace;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{background:var(--bg);color:var(--text);font-family:var(--body);display:flex;flex-direction:column;min-height:100vh}
+    html.in-iframe nav{display:none}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;height:54px;
+      background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;flex-shrink:0}
+    .nav-brand{font-family:var(--disp);font-weight:700;font-size:16px;color:var(--text);text-decoration:none}
+    .nav-sep{color:rgba(255,255,255,.2);font-weight:300;margin:0 2px}
+    .nav-tool{color:var(--gold);font-weight:600;font-size:.82rem}
+    .nav-back{color:var(--muted);text-decoration:none;font-size:.8rem;font-family:var(--mono);border:1px solid var(--border);padding:5px 11px;border-radius:8px;transition:.15s}
+    .nav-back:hover{color:var(--text);border-color:var(--gold)}
+
+    .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 16px;
+      background:radial-gradient(900px 420px at 50% -5%, rgba(222,184,135,.07), transparent 60%)}
+
+    /* ── tuner skin (from the GFV tuner) ── */
+    .tuner-box{width:360px;max-width:100%;border-radius:18px;padding:16px;font-family:var(--mono);
+      background:linear-gradient(#4a3522,#271a0f);border:1px solid #150d06;
+      box-shadow:0 20px 55px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.08)}
+    .tuner-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+    .tuner-brand{font-weight:700;letter-spacing:.14em;font-size:.8rem;color:#e8c88a;text-shadow:0 1px 1px #000}
+    .tuner-face{position:relative;background:radial-gradient(120% 90% at 50% 10%,#f3e8ca,#d6c398);border-radius:12px;border:2px solid #0c0804;
+      box-shadow:inset 0 2px 10px rgba(0,0,0,.4);padding:8px 10px 4px;overflow:hidden}
+    .tuner-meter{display:block;width:100%;height:auto}
+    .tuner-note{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);font-size:3rem;font-weight:700;color:#1d1510;
+      font-family:Georgia,'Times New Roman',serif;text-shadow:0 1px 0 rgba(255,255,255,.55);pointer-events:none;line-height:1}
+    .tuner-note .oct{font-size:1rem;vertical-align:super;opacity:.55;margin-left:1px}
+    .tuner-cents{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:.7rem;color:#6a5236;letter-spacing:.04em;pointer-events:none;white-space:nowrap}
+    .tuner-lamp{position:absolute;right:12px;top:10px;width:13px;height:13px;border-radius:50%;background:#7a2a22;box-shadow:inset 0 0 3px rgba(0,0,0,.6);transition:background .12s,box-shadow .12s}
+    .tuner-lamp.ok{background:#4fe06a;box-shadow:0 0 11px 2px rgba(79,224,106,.85),inset 0 0 2px #0a3d16}
+    .tuner-strings{display:flex;justify-content:center;gap:6px;margin:14px 2px 2px;flex-wrap:wrap}
+    .tn-str{min-width:40px;padding:7px 4px;border-radius:8px;border:1px solid #4a3620;background:#2a1c10;color:#cdb482;font-weight:700;font-size:.84rem;text-align:center;transition:all .12s}
+    .tn-str .sn{font-size:.58rem;opacity:.55;font-weight:400}
+    .tn-str.near{border-color:#e8c88a;color:#fff;background:#513c22}
+    .tn-str.ok{border-color:#4fe06a;color:#e6ffe9;background:#1f5a2c;box-shadow:0 0 10px rgba(79,224,106,.45)}
+    .tuner-bottom{display:flex;align-items:center;justify-content:center;margin-top:14px}
+    .tuner-seg{display:inline-flex;border:1px solid #4a3620;border-radius:9px;overflow:hidden}
+    .tn-inst{padding:8px 22px;background:#2a1c10;color:#cdb482;border:none;cursor:pointer;font-family:inherit;font-size:.8rem;font-weight:700;letter-spacing:.03em}
+    .tn-inst.active{background:#e8c88a;color:#241810}
+
+    .controls{display:flex;flex-direction:column;align-items:center;gap:11px;width:360px;max-width:100%}
+    .mic-btn{width:100%;background:var(--gold);color:#1a1205;border:none;font-family:var(--disp);font-weight:700;font-size:1.05rem;
+      padding:13px;border-radius:12px;cursor:pointer;transition:.15s;letter-spacing:.3px}
+    .mic-btn:hover{background:var(--gold-lt);transform:translateY(-1px)}
+    .mic-btn.live{background:#1f5a2c;color:#e6ffe9}
+    .mic-btn.live:hover{background:#28713a}
+    .dev{width:100%;display:none}
+    .dev select{width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:9px;font-family:var(--body);font-size:.8rem;padding:9px 10px;outline:none;cursor:pointer}
+    .status{font-size:.78rem;color:var(--muted);text-align:center;min-height:1.1em;font-family:var(--mono)}
+    .status.err{color:#ff8080}
+    .tip{font-size:.72rem;color:var(--muted);opacity:.7;text-align:center;max-width:360px;line-height:1.5}
+  </style>
+</head>
+<body>
+  <script>if (window.self !== window.top) document.documentElement.classList.add('in-iframe');</script>
+  <nav>
+    <a class="nav-brand" href="../index.html">JumpMarkers <span class="nav-sep">/</span> <span class="nav-tool">Tuner</span></a>
+    <a class="nav-back" href="../index.html#free-tools">← All Tools</a>
+  </nav>
+
+  <div class="stage">
+    <div class="tuner-box">
+      <div class="tuner-topbar"><span class="tuner-brand">GTR · TUNER</span></div>
+      <div class="tuner-face">
+        <div class="tuner-lamp" id="lamp"></div>
+        <svg class="tuner-meter" viewBox="0 0 300 150">
+          <g id="ticks"></g>
+          <g id="needle">
+            <line x1="150" y1="138" x2="150" y2="28" stroke="#8a1f16" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="150" cy="138" r="7" fill="#2a1c10"/>
+            <circle cx="150" cy="138" r="3" fill="#e8c88a"/>
+          </g>
+        </svg>
+        <div class="tuner-note" id="note">–</div>
+        <div class="tuner-cents" id="cents">tap Start</div>
+      </div>
+      <div class="tuner-strings" id="strings"></div>
+      <div class="tuner-bottom">
+        <div class="tuner-seg">
+          <button class="tn-inst active" data-inst="guitar">Guitar</button>
+          <button class="tn-inst" data-inst="bass">Bass</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="mic-btn" id="mic">🎤 Start Tuner</button>
+      <div class="dev" id="devwrap"><select id="dev"></select></div>
+      <div class="status" id="status">Click Start and allow microphone access · then pluck one string</div>
+    </div>
+    <p class="tip">For the most accurate reading, play close to the mic and let one string ring. Tip: turn off any “noise suppression” on your system mic for cleaner pitch.</p>
+  </div>
+
+<script>
+(function(){
+  var GUITAR=[{n:'E',o:2,m:40},{n:'A',o:2,m:45},{n:'D',o:3,m:50},{n:'G',o:3,m:55},{n:'B',o:3,m:59},{n:'E',o:4,m:64}];
+  var BASS=[{n:'B',o:0,m:23},{n:'E',o:1,m:28},{n:'A',o:1,m:33},{n:'D',o:2,m:38},{n:'G',o:2,m:43}];
+  var NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+  var inst='guitar', targetCents=0, dispCents=0, lastFreqAt=0;
+  var el=function(id){return document.getElementById(id);};
+  var clamp=function(v,a,z){return Math.max(a,Math.min(z,v));};
+  var strs=function(){return inst==='bass'?BASS:GUITAR;};
+  try{ inst=localStorage.getItem('gfv-tuner-inst')||'guitar'; }catch(e){}
+
+  function buildStrings(){
+    var w=el('strings'); w.innerHTML='';
+    strs().forEach(function(s){var d=document.createElement('div');d.className='tn-str';d.dataset.m=s.m;
+      d.innerHTML=s.n+'<div class="sn">'+(s.n+s.o)+'</div>';w.appendChild(d);});
+  }
+  function buildTicks(){
+    var g=el('ticks'); if(g.childNodes.length)return;
+    var cx=150,cy=138,R=106;
+    for(var c=-50;c<=50;c+=10){
+      var ang=(c/50)*45*Math.PI/180, big=(c===0);
+      var r0=R-(big?0:5), r1=R-15;
+      var x1=cx+Math.sin(ang)*r0,y1=cy-Math.cos(ang)*r0,x2=cx+Math.sin(ang)*r1,y2=cy-Math.cos(ang)*r1;
+      g.insertAdjacentHTML('beforeend','<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+(big?'#2a1c10':'#8a6c42')+'" stroke-width="'+(big?2.6:1.3)+'"/>');
+    }
+    g.insertAdjacentHTML('beforeend','<text x="22" y="126" fill="#8a2a22" font-size="19" font-family="Georgia,serif">♭</text><text x="266" y="126" fill="#8a2a22" font-size="19" font-family="Georgia,serif">♯</text>');
+  }
+  function applyReading(freq){
+    var note=el('note'),cents=el('cents'),lamp=el('lamp');
+    if(freq<=0){ note.textContent='–'; cents.textContent=running?'listening…':'tap Start'; lamp.classList.remove('ok');
+      targetCents=0; document.querySelectorAll('#strings .tn-str').forEach(function(s){s.classList.remove('near','ok');}); return; }
+    var midi=69+12*Math.log2(freq/440), near=Math.round(midi), ct=(midi-near)*100;
+    note.innerHTML=NAMES[((near%12)+12)%12]+'<span class="oct">'+(Math.floor(near/12)-1)+'</span>';
+    cents.textContent=(ct>=0?'+':'')+ct.toFixed(0)+' cents · '+freq.toFixed(1)+' Hz';
+    lamp.classList.toggle('ok',Math.abs(ct)<5);
+    targetCents=clamp(ct,-50,50);
+    var bi=-1,bd=99; strs().forEach(function(s,i){var d=Math.abs(midi-s.m);if(d<bd){bd=d;bi=i;}});
+    document.querySelectorAll('#strings .tn-str').forEach(function(elm,i){elm.classList.toggle('near',i===bi);elm.classList.toggle('ok',i===bi&&bd<0.06);});
+  }
+  function animate(){
+    requestAnimationFrame(animate);
+    if(lastFreqAt && performance.now()-lastFreqAt>500){ applyReading(-1); lastFreqAt=0; }
+    dispCents+=(targetCents-dispCents)*0.22;
+    var ndl=el('needle'); if(ndl) ndl.setAttribute('transform','rotate('+(clamp(dispCents,-50,50)/50*45).toFixed(2)+' 150 138)');
+  }
+
+  // ── microphone + pitch detection (ACF2+) ──
+  var ac=null, analyser=null, srcNode=null, stream=null, buf=null, running=false, detTimer=null, curDevice=null;
+  function autoCorrelate(b, sr){
+    var SIZE=b.length, rms=0, i, j;
+    for(i=0;i<SIZE;i++){ var v=b[i]; rms+=v*v; }
+    rms=Math.sqrt(rms/SIZE);
+    if(rms<0.01) return -1;                 // too quiet → no reliable pitch
+    var r1=0, r2=SIZE-1, thres=0.2;
+    for(i=0;i<SIZE/2;i++){ if(Math.abs(b[i])<thres){ r1=i; break; } }
+    for(i=1;i<SIZE/2;i++){ if(Math.abs(b[SIZE-i])<thres){ r2=SIZE-i; break; } }
+    var bb=b.subarray(r1,r2); SIZE=bb.length;
+    if(SIZE<64) return -1;
+    var c=new Float32Array(SIZE);
+    for(i=0;i<SIZE;i++){ var sum=0; for(j=0;j<SIZE-i;j++) sum+=bb[j]*bb[j+i]; c[i]=sum; }
+    var d=0; while(d<SIZE-1 && c[d]>c[d+1]) d++;
+    var maxval=-1, maxpos=-1;
+    for(i=d;i<SIZE;i++){ if(c[i]>maxval){ maxval=c[i]; maxpos=i; } }
+    var T0=maxpos;
+    if(T0<=0) return -1;
+    var x1=c[T0-1]||0, x2=c[T0], x3=c[T0+1]||0, a=(x1+x3-2*x2)/2, bcoef=(x3-x1)/2;
+    if(a) T0=T0-bcoef/(2*a);
+    var f=sr/T0;
+    return (f>30 && f<1500) ? f : -1;        // guitar/bass sane range
+  }
+  function detect(){
+    if(!running||!analyser) return;
+    analyser.getFloatTimeDomainData(buf);
+    var f=autoCorrelate(buf, ac.sampleRate);
+    if(f>0){ lastFreqAt=performance.now(); applyReading(f); }
+  }
+  function listDevices(){
+    if(!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices) return;
+    navigator.mediaDevices.enumerateDevices().then(function(ds){
+      var sel=el('dev'), ins=ds.filter(function(d){return d.kind==='audioinput';});
+      if(ins.length<2){ el('devwrap').style.display='none'; return; }
+      sel.innerHTML=''; ins.forEach(function(d,i){var o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||('Microphone '+(i+1));sel.appendChild(o);});
+      if(curDevice) sel.value=curDevice;
+      el('devwrap').style.display='block';
+    }).catch(function(){});
+  }
+  function startStream(deviceId){
+    var cons={ audio:{ echoCancellation:false, noiseSuppression:false, autoGainControl:false } };
+    if(deviceId) cons.audio.deviceId={exact:deviceId};
+    return navigator.mediaDevices.getUserMedia(cons).then(function(s){
+      if(stream) stream.getTracks().forEach(function(t){t.stop();});
+      stream=s; curDevice=deviceId||null;
+      if(!ac){ ac=new (window.AudioContext||window.webkitAudioContext)(); buf=null; }
+      if(ac.state==='suspended') ac.resume();
+      srcNode && srcNode.disconnect();
+      srcNode=ac.createMediaStreamSource(s);
+      if(!analyser){ analyser=ac.createAnalyser(); analyser.fftSize=2048; buf=new Float32Array(analyser.fftSize); }
+      srcNode.connect(analyser);
+      running=true;
+      el('mic').textContent='■ Stop'; el('mic').classList.add('live');
+      el('status').textContent='Listening — pluck a string'; el('status').classList.remove('err');
+      if(!detTimer) detTimer=setInterval(detect,75);
+      listDevices();
+    });
+  }
+  function stopAll(){
+    running=false;
+    if(detTimer){ clearInterval(detTimer); detTimer=null; }
+    if(stream){ stream.getTracks().forEach(function(t){t.stop();}); stream=null; }
+    el('mic').textContent='🎤 Start Tuner'; el('mic').classList.remove('live');
+    el('status').textContent='Stopped'; applyReading(-1);
+  }
+  el('mic').addEventListener('click',function(){
+    if(running){ stopAll(); return; }
+    el('status').textContent='Requesting microphone…';
+    startStream(curDevice).catch(function(err){
+      el('status').classList.add('err');
+      el('status').textContent = (err && err.name==='NotAllowedError') ? 'Microphone blocked — allow it in your browser and try again.' : 'Could not access the microphone.';
+    });
+  });
+  el('dev').addEventListener('change',function(){ if(running) startStream(this.value).catch(function(){}); });
+
+  document.querySelectorAll('.tn-inst').forEach(function(btn){
+    btn.classList.toggle('active',btn.dataset.inst===inst);
+    btn.addEventListener('click',function(){
+      inst=btn.dataset.inst; try{localStorage.setItem('gfv-tuner-inst',inst);}catch(e){}
+      document.querySelectorAll('.tn-inst').forEach(function(x){x.classList.toggle('active',x===btn);});
+      buildStrings();
+    });
+  });
+  window.addEventListener('beforeunload',stopAll);
+
+  buildTicks(); buildStrings(); animate();
+})();
+</script>
+</body>
+</html>

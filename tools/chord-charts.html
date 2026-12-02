@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>if (localStorage.getItem('ga_opt_out')) window['ga-disable-G-H1167STKMG'] = true;</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H1167STKMG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-H1167STKMG');
+    gtag('event', 'tool_view', { tool_name: 'chord_charts', section: 'free_tools' });
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blank Chord &amp; Scale Charts · JumpMarkers Free Tools</title>
+  <meta name="description" content="Printable blank guitar chord charts and scale diagrams. Choose rows, columns, frets, strings and line color, switch between chord boxes and fretboard scale grids, then print. Free, no account.">
+  <link rel="canonical" href="https://jumpmarkers.com/tools/chord-charts.html">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Josefin+Sans:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0d1130; --bg2:#0a0e25; --surface:#131a3d; --surface2:#1a2252;
+      --border:#263370; --text:#e8eaf6; --muted:#6c7ab8;
+      --gold:#deb887; --gold-lt:#e8c99e; --accent2:#00e5ff;
+      --disp:'Josefin Sans',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'DM Mono',ui-monospace,monospace;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{background:var(--bg);color:var(--text);font-family:var(--body);display:flex;flex-direction:column;min-height:100vh}
+    html.in-iframe nav{display:none}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;height:54px;
+      background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;flex-shrink:0}
+    .nav-brand{font-family:var(--disp);font-weight:700;font-size:16px;color:var(--text);text-decoration:none}
+    .nav-sep{color:rgba(255,255,255,.2);font-weight:300;margin:0 2px}
+    .nav-tool{color:var(--gold);font-weight:600;font-size:.82rem}
+    .nav-back{color:var(--muted);text-decoration:none;font-size:.8rem;font-family:var(--mono);border:1px solid var(--border);
+      padding:5px 11px;border-radius:8px;transition:.15s}
+    .nav-back:hover{color:var(--text);border-color:var(--gold)}
+
+    .layout{flex:1;display:flex;min-height:0}
+    .config{width:310px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);overflow-y:auto;padding:18px 18px 28px}
+    .config h1{font-family:var(--disp);font-size:1.15rem;font-weight:700;margin-bottom:3px}
+    .config .tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:16px}
+
+    /* big chord/scale switch */
+    .mode-switch{display:flex;border:1px solid var(--border);border-radius:11px;overflow:hidden;margin-bottom:18px}
+    .mode-switch button{flex:1;background:var(--surface);color:var(--muted);border:none;cursor:pointer;
+      font-family:var(--disp);font-weight:700;font-size:.92rem;padding:11px 4px;transition:.14s;letter-spacing:.3px}
+    .mode-switch button.on{background:linear-gradient(var(--gold),var(--gold-lt));color:#1a1205}
+
+    .grp{margin-bottom:16px}
+    .grp-lbl{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:block}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
+    .row:last-child{margin-bottom:0}
+    .row label{font-size:.82rem;color:var(--text)}
+    .val{font-family:var(--mono);font-size:.78rem;color:var(--gold-lt);min-width:34px;text-align:right}
+    input[type=range]{flex:1;accent-color:var(--gold);cursor:pointer;height:4px;min-width:80px}
+    input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--border);border-radius:6px;background:none;cursor:pointer}
+    select{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;font-family:var(--body);font-size:.8rem;padding:7px 9px;outline:none;cursor:pointer}
+    .seg{display:flex;border:1px solid var(--border);border-radius:9px;overflow:hidden;max-width:160px}
+    .seg button{flex:1;background:var(--surface);color:var(--muted);border:none;cursor:pointer;font-size:.74rem;font-weight:600;padding:7px 3px;transition:.12s}
+    .seg button.on{background:var(--gold);color:#1a1205}
+    .chk{display:flex;align-items:center;gap:8px;font-size:.82rem;cursor:pointer}
+    .chk input{accent-color:var(--gold)}
+
+    .main{flex:1;display:flex;flex-direction:column;min-width:0;background:radial-gradient(1200px 500px at 50% -10%, rgba(222,184,135,.06), transparent 60%), var(--bg)}
+    .bar{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);flex-shrink:0}
+    .bar .meta{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+    .print-btn{margin-left:auto;background:var(--gold);color:#1a1205;border:none;font-family:var(--disp);font-weight:700;font-size:.95rem;padding:10px 22px;border-radius:10px;cursor:pointer;transition:.15s}
+    .print-btn:hover{background:var(--gold-lt);transform:translateY(-1px)}
+    .preview-area{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:28px}
+    .page-scale{transform-origin:top center}
+    .page{background:#fff}
+    .page .inner{width:100%;height:100%;display:grid;gap:4mm}
+    .cell{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+    .cell svg{width:100%;height:100%;display:block}
+    .page{box-shadow:0 10px 40px rgba(0,0,0,.5)}
+
+    @media (max-width:760px){.layout{flex-direction:column}.config{width:100%;border-right:none;border-bottom:1px solid var(--border);max-height:46vh}}
+    @media print{
+      nav,.config,.bar{display:none!important}
+      body,.main{background:#fff!important}
+      .preview-area{padding:0!important;overflow:visible!important;display:block!important}
+      .page-scale{transform:none!important}
+      .page{box-shadow:none!important}
+    }
+  </style>
+  <style id="page-style">@page{size:A4 portrait;margin:0}</style>
+</head>
+<body>
+  <script>if (window.self !== window.top) document.documentElement.classList.add('in-iframe');</script>
+  <nav>
+    <a class="nav-brand" href="../index.html">JumpMarkers <span class="nav-sep">/</span> <span class="nav-tool">Chord &amp; Scale Charts</span></a>
+    <a class="nav-back" href="../index.html#free-tools">← All Tools</a>
+  </nav>
+
+  <div class="layout">
+    <aside class="config">
+      <h1>Chord &amp; Scale Charts</h1>
+      <div class="tag">Blank diagrams · then print</div>
+
+      <div class="mode-switch" id="mode">
+        <button data-mode="chord" class="on">Chord boxes</button>
+        <button data-mode="scale">Scale grids</button>
+      </div>
+
+      <div class="grp">
+        <span class="grp-lbl">Grid on page</span>
+        <div class="row"><label>Columns</label><input type="range" id="cols" min="1" max="6" value="4"><span class="val" id="cols-val">4</span></div>
+        <div class="row"><label>Rows</label><input type="range" id="rows" min="1" max="12" value="6"><span class="val" id="rows-val">6</span></div>
+      </div>
+
+      <div class="grp">
+        <span class="grp-lbl">Diagram</span>
+        <div class="row"><label id="frets-lbl">Frets</label><input type="range" id="frets" min="3" max="12" value="5"><span class="val" id="frets-val">5</span></div>
+        <div class="row">
+          <label>Strings</label>
+          <div class="seg" id="strings-seg">
+            <button data-s="6" class="on">6</button>
+            <button data-s="5">5</button>
+            <button data-s="4">4</button>
+          </div>
+        </div>
+        <label class="chk" id="names-chk-wrap"><input type="checkbox" id="names-chk"> <span id="names-chk-lbl">Name line above each</span></label>
+      </div>
+
+      <div class="grp">
+        <span class="grp-lbl">Page</span>
+        <div class="row"><label for="size">Size</label>
+          <select id="size"><option value="a4">A4</option><option value="letter">US Letter</option><option value="legal">US Legal</option></select>
+        </div>
+        <div class="row"><label>Orientation</label>
+          <div class="seg" id="orient-seg"><button data-o="portrait" class="on">Portrait</button><button data-o="landscape">Landscape</button></div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <span class="grp-lbl">Lines</span>
+        <div class="row"><label for="color">Color</label><input type="color" id="color" value="#222222"></div>
+        <div class="row"><label for="inlays">Fret markers</label><input type="checkbox" id="inlays" class="chk" checked style="accent-color:var(--gold)"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="bar">
+        <span class="meta" id="meta"></span>
+        <button class="print-btn" id="print">🖨 Print / Save PDF</button>
+      </div>
+      <div class="preview-area">
+        <div class="page-scale" id="scale"><div class="page" id="page"><div class="inner" id="inner"></div></div></div>
+      </div>
+    </main>
+  </div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var SIZES={a4:[210,297],letter:[215.9,279.4],legal:[215.9,355.6]};
+  var st={mode:'chord',cols:4,rows:6,frets:5,strings:6,names:false,size:'a4',orient:'portrait',color:'#222222',inlays:true};
+  var INLAY={3:1,5:1,7:1,9:1,12:2,15:1,17:1,19:1,21:1,24:2};
+
+  function dims(){var d=SIZES[st.size];return st.orient==='landscape'?[d[1],d[0]]:[d[0],d[1]];}
+
+  // ── one blank CHORD box ──  viewBox 0 0 100 128
+  function chordSVG(){
+    var S=st.strings, F=st.frets, col=st.color;
+    var L=14,R=86,T=st.names?26:14, B=120;           // grid bounds
+    var gw=(R-L), fh=(B-T)/F, sw=gw/(S-1);
+    var p='';
+    if(st.names){ p+='<line x1="'+L+'" y1="12" x2="'+R+'" y2="12" stroke="'+col+'" stroke-width="0.5" stroke-dasharray="2 2" opacity="0.6"/>'; }
+    // nut (thick top)
+    p+='<rect x="'+L+'" y="'+(T-1.6)+'" width="'+gw+'" height="2.2" fill="'+col+'"/>';
+    // frets
+    for(var f=1;f<=F;f++){var y=T+f*fh;p+='<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="'+col+'" stroke-width="0.6"/>';}
+    // strings
+    for(var s=0;s<S;s++){var x=L+s*sw;p+='<line x1="'+x+'" y1="'+T+'" x2="'+x+'" y2="'+B+'" stroke="'+col+'" stroke-width="0.6"/>';}
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 128" preserveAspectRatio="xMidYMid meet">'+p+'</svg>';
+  }
+  // ── one blank SCALE grid (horizontal fretboard) ──  viewBox 0 0 240 92
+  function scaleSVG(){
+    var S=st.strings, F=st.frets, col=st.color;
+    var L=16,R=234,T=10,B=74;
+    var fw=(R-L)/F, sh=(B-T)/(S-1);
+    var p='';
+    // strings (horizontal)
+    for(var s=0;s<S;s++){var y=T+s*sh;p+='<line x1="'+L+'" y1="'+y+'" x2="'+R+'" y2="'+y+'" stroke="'+col+'" stroke-width="0.6"/>';}
+    // frets (vertical) — leftmost a touch thicker as a reference edge
+    for(var f=0;f<=F;f++){var x=L+f*fw;p+='<line x1="'+x+'" y1="'+T+'" x2="'+x+'" y2="'+B+'" stroke="'+col+'" stroke-width="'+(f===0?1.6:0.6)+'"/>';}
+    // inlay fret markers (between middle strings), counting frets from 1
+    if(st.inlays){
+      var midY=(T+B)/2;
+      for(var ff=1;ff<=F;ff++){ var dots=INLAY[ff]; if(!dots) continue;
+        var cx=L+(ff-0.5)*fw;
+        if(dots===1){ p+='<circle cx="'+cx+'" cy="'+midY+'" r="2.1" fill="'+col+'" opacity="0.28"/>'; }
+        else { p+='<circle cx="'+cx+'" cy="'+(T+sh*0.9)+'" r="2.1" fill="'+col+'" opacity="0.28"/><circle cx="'+cx+'" cy="'+(B-sh*0.9)+'" r="2.1" fill="'+col+'" opacity="0.28"/>'; }
+      }
+    }
+    // fret numbers below
+    for(var n=1;n<=F;n++){var tx=L+(n-0.5)*fw;p+='<text x="'+tx+'" y="86" text-anchor="middle" font-size="7" font-family="monospace" fill="'+col+'" opacity="0.7">'+n+'</text>';}
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 92" preserveAspectRatio="xMidYMid meet">'+p+'</svg>';
+  }
+
+  function render(){
+    var d=dims(),W=d[0],H=d[1],m=12;
+    var page=$('page'),inner=$('inner');
+    page.style.width=W+'mm'; page.style.height=H+'mm';
+    inner.style.padding=m+'mm';
+    inner.style.gridTemplateColumns='repeat('+st.cols+',1fr)';
+    inner.style.gridTemplateRows='repeat('+st.rows+',1fr)';
+    var one = st.mode==='chord'?chordSVG():scaleSVG();
+    var cells=''; for(var i=0,n=st.cols*st.rows;i<n;i++){ cells+='<div class="cell">'+one+'</div>'; }
+    inner.innerHTML=cells;
+    $('page-style').textContent='@page{size:'+st.size+' '+st.orient+';margin:0}';
+    $('meta').textContent=(st.mode==='chord'?'Chord boxes':'Scale grids')+' · '+st.cols+'×'+st.rows+' · '+st.frets+' frets · '+st.strings+' strings · '+st.size.toUpperCase();
+    fit();
+  }
+  function fit(){
+    var area=document.querySelector('.preview-area'),page=$('page');
+    var pw=page.offsetWidth||1, avail=area.clientWidth-56;
+    var s=Math.min(1,avail/pw);
+    $('scale').style.transform='scale('+s+')';
+    $('scale').style.height=(page.offsetHeight*s)+'px';
+  }
+
+  $('mode').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    st.mode=b.dataset.mode;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});
+    $('frets-lbl').textContent = st.mode==='chord'?'Frets':'Frets (across)';
+    $('names-chk-wrap').style.display = st.mode==='chord'?'flex':'none';
+    render();
+  });
+  $('strings-seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    st.strings=+b.dataset.s;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});render();});
+  $('orient-seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    st.orient=b.dataset.o;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});render();});
+  $('cols').addEventListener('input',function(){st.cols=+this.value;$('cols-val').textContent=this.value;render();});
+  $('rows').addEventListener('input',function(){st.rows=+this.value;$('rows-val').textContent=this.value;render();});
+  $('frets').addEventListener('input',function(){st.frets=+this.value;$('frets-val').textContent=this.value;render();});
+  $('size').addEventListener('change',function(){st.size=this.value;render();});
+  $('color').addEventListener('input',function(){st.color=this.value;render();});
+  $('names-chk').addEventListener('change',function(){st.names=this.checked;render();});
+  $('inlays').addEventListener('change',function(){st.inlays=this.checked;render();});
+  $('print').addEventListener('click',function(){window.print();});
+  window.addEventListener('resize',fit);
+
+  render();
+})();
+</script>
+</body>
+</html>
