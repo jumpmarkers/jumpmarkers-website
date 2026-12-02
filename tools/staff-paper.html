@@ -81,13 +81,21 @@
       .config{width:100%;border-right:none;border-bottom:1px solid var(--border);max-height:46vh}
     }
     @media print{
-      nav,.config,.bar{display:none!important}
+      nav,.config,.bar,.support-banner{display:none!important}
       body{background:#fff!important}
       .main{background:#fff!important}
       .preview-area{padding:0!important;overflow:visible!important;display:block!important}
       .page-scale{transform:none!important}
       .page{box-shadow:none!important}
     }
+    /* ── Support banner (promote JumpMarkers) ── */
+    .support-banner{display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:var(--surface);border-top:1px solid var(--border);padding:18px 22px;flex-shrink:0}
+    .support-banner-text{flex:1;min-width:200px}
+    .support-banner-text p{font-size:.85rem;line-height:1.65;color:var(--muted);margin:0}
+    .support-banner-text strong{color:var(--text);font-weight:600}
+    .support-banner-text .brand{color:var(--gold);font-weight:700}
+    .support-banner-cta{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:var(--gold);color:#1a1205;font-weight:700;font-size:.9rem;padding:11px 20px;border-radius:9px;text-decoration:none;transition:filter .2s,transform .15s;font-family:var(--disp)}
+    .support-banner-cta:hover{background:var(--gold-lt);transform:translateY(-1px)}
   </style>
   <style id="page-style">@page{size:A4 portrait;margin:0}</style>
 </head>
@@ -290,5 +298,17 @@
   render();
 })();
 </script>
+
+  <div class="support-banner">
+    <div class="support-banner-text">
+      <p>
+        <strong>This tool is free — and it always will be.</strong>
+        If you've found it useful, or you simply enjoy seeing independent developers build things like this, the best way to support this work is to give <span class="brand">JumpMarkers</span> a try. It's a free Chrome extension built for people who learn music from YouTube — mark exact moments in a song, loop sections while you work out the notes, scrub frame by frame with audio to catch every detail, and organize everything into folders by song or technique.
+      </p>
+    </div>
+    <a class="support-banner-cta" href="https://chromewebstore.google.com/detail/jumpmarkers/mhoegmpedkbeokpldinhbnibikkkefjn" target="_blank">
+      ⚡ Try JumpMarkers — Free
+    </a>
+  </div>
 </body>
 </html>
