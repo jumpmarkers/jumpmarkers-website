@@ -115,11 +115,13 @@
     border-bottom: 1px solid var(--border);
   }
   .nav-logo {
+    display: flex; align-items: center; gap: 9px;
     font-family: var(--display);
     font-size: 17px; font-weight: 700;
     letter-spacing: .5px;
     color: var(--text);
   }
+  .nav-logo-img { width: 26px; height: 26px; display: block; flex-shrink: 0; }
   .nav-logo em { font-style: normal; color: var(--gold); }
   .nav-links { display: flex; gap: 28px; }
   .nav-links a {
@@ -745,7 +747,7 @@
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo">Jump<em>Markers</em></div>
+  <div class="nav-logo"><img class="nav-logo-img" src="logo-green.png" alt="JumpMarkers logo"/>Jump<em>Markers</em></div>
   <div class="nav-links">
     <a href="#features">Features</a>
     <a href="#how">How it works</a>
