@@ -87,7 +87,12 @@
       .preview-area{padding:0!important;overflow:visible!important;display:block!important}
       .page-scale{transform:none!important}
       .page{box-shadow:none!important}
+      .jm-print-brand{opacity:1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     }
+    /* JumpMarkers subtle print watermark — hidden on screen; the logo preloads so print has it */
+    .jm-print-brand{position:fixed;left:5mm;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;opacity:0;pointer-events:none;z-index:9999}
+    .jm-print-brand img{width:15px;height:auto}
+    .jm-print-brand span{writing-mode:vertical-rl;transform:rotate(180deg);font:600 6pt Arial,sans-serif;letter-spacing:.4px;color:#e8df93}
     /* ── Support banner (promote JumpMarkers) ── */
     .support-banner{display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:var(--surface);border-top:1px solid var(--border);padding:18px 22px;flex-shrink:0}
     .support-banner-text{flex:1;min-width:200px}
@@ -105,6 +110,12 @@
     <a class="nav-brand" href="../index.html">JumpMarkers <span class="nav-sep">/</span> <span class="nav-tool">Staff Paper</span></a>
     <a class="nav-back" href="../index.html#free-tools">← All Tools</a>
   </nav>
+
+  <!-- JumpMarkers print watermark (print only) -->
+  <div class="jm-print-brand" aria-hidden="true">
+    <img src="../icon128.png" alt="">
+    <span>www.jumpmarkers.com</span>
+  </div>
 
   <div class="layout">
     <aside class="config">
@@ -292,7 +303,7 @@
   $('weight').addEventListener('input', function(){ state.weight=+this.value; $('weight-val').textContent=(+this.value).toFixed(2)+' mm'; render(); });
   $('margin').addEventListener('input', function(){ state.margin=+this.value; $('margin-val').textContent=this.value+' mm'; render(); });
   $('numbers').addEventListener('change', function(){ state.numbers=this.checked; render(); });
-  $('print').addEventListener('click', function(){ window.print(); });
+  $('print').addEventListener('click', function(){ gtag('event','save_pdf',{tool_name:'staff_paper'}); window.print(); });
   window.addEventListener('resize', fit);
 
   render();
