@@ -32,8 +32,12 @@ jobs:
         with:
           path: '.'
           name: github-pages-${{ github.run_attempt }}
+      # deploy-pages a veces no encuentra el artefacto recién subido (actions/deploy-pages#451,
+      # #458): esperar a que la API lo registre y usar v4, la versión estable.
+      - name: Wait for artifact to be registered
+        run: sleep 20
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
