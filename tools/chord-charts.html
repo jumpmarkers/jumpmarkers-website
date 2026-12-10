@@ -80,7 +80,7 @@
 
     @media (max-width:760px){.layout{flex-direction:column}.config{width:100%;border-right:none;border-bottom:1px solid var(--border);max-height:46vh}}
     @media print{
-      nav,.config,.bar,.support-banner{display:none!important}
+      nav,.config,.bar,.support-banner,.print-hint{display:none!important}
       body,.main{background:#fff!important}
       .preview-area{padding:0!important;overflow:visible!important;display:block!important}
       .page-scale{transform:none!important}
@@ -101,8 +101,6 @@
     .support-banner-cta:hover{background:var(--gold-lt);transform:translateY(-1px)}
   </style>
   <style id="page-style">@page{size:A4 portrait;margin:0}</style>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/svg2pdf.js@2.2.3/dist/svg2pdf.umd.min.js"></script>
 </head>
 <body>
   <script>if (window.self !== window.top) document.documentElement.classList.add('in-iframe');</script>
@@ -169,6 +167,7 @@
         <span class="meta" id="meta"></span>
         <button class="print-btn" id="print">🖨 Print / Save PDF</button>
       </div>
+      <div class="print-hint" style="font-size:.72rem;color:var(--muted);padding:6px 14px 2px;opacity:.9">💡 Tip: for a clean sheet, in the print dialog set <b>Margins → None</b> and turn off <b>Headers &amp; footers</b>.</div>
       <div class="preview-area">
         <div class="page-scale" id="scale"><div class="page" id="page"><div class="inner" id="inner"></div></div></div>
       </div>
@@ -262,57 +261,7 @@
   $('color').addEventListener('input',function(){st.color=this.value;render();});
   $('names-chk').addEventListener('change',function(){st.names=this.checked;render();});
   $('inlays').addEventListener('change',function(){st.inlays=this.checked;render();});
-  // ── PDF export (clean output: no browser headers/footers, baked-in branding) ──
-  var _logoData = null;
-  function loadLogo(){
-    return new Promise(function(res){
-      if (_logoData !== null) return res(_logoData);
-      var img = new Image();
-      img.onload = function(){
-        try { var cv=document.createElement('canvas'); cv.width=img.naturalWidth; cv.height=img.naturalHeight;
-          cv.getContext('2d').drawImage(img,0,0); _logoData = cv.toDataURL('image/png'); }
-        catch(e){ _logoData=''; }
-        res(_logoData);
-      };
-      img.onerror = function(){ _logoData=''; res(''); };
-      img.src = 'img/jm-watermark-logo.png';
-    });
-  }
-  async function addBrand(doc){
-    var data = await loadLogo();
-    var sz = 7;
-    if (data) { try { doc.addImage(data,'PNG',6,6,sz,sz); } catch(e){} }
-    try { doc.setFont('helvetica','bold'); } catch(e){}
-    doc.setFontSize(5);
-    doc.setTextColor(232,223,147);
-    doc.text('www.jumpmarkers.com', 6, 6+sz+2.3);
-  }
-  async function buildPdf(){
-    if (!(window.jspdf && window.jspdf.jsPDF)) { window.print(); return; }
-    var d = dims(), W=d[0], H=d[1], m=12, gap=4;
-    var first = $('inner').querySelector('.cell svg');
-    if (!first) { window.print(); return; }
-    var vb = first.getAttribute('viewBox').split(/\s+/).map(Number);
-    var vw = vb[2], vh = vb[3], cols = st.cols, rows = st.rows;
-    var cellW = (W - 2*m - (cols-1)*gap)/cols;
-    var cellH = (H - 2*m - (rows-1)*gap)/rows;
-    var sc = Math.min(cellW/vw, cellH/vh), dw = vw*sc, dh = vh*sc;
-    var doc = new window.jspdf.jsPDF({ unit:'mm', format:[W,H], orientation: W>H?'landscape':'portrait' });
-    try {
-      for (var r=0;r<rows;r++){
-        for (var c=0;c<cols;c++){
-          var x = m + c*(cellW+gap) + (cellW-dw)/2;
-          var y = m + r*(cellH+gap) + (cellH-dh)/2;
-          if (typeof doc.svg === 'function') await doc.svg(first, {x:x,y:y,width:dw,height:dh});
-          else await window.svg2pdf(first, doc, {x:x,y:y,width:dw,height:dh});
-        }
-      }
-    } catch(e){ console.error('PDF export failed:', e); window.print(); return; }
-    await addBrand(doc);
-    gtag('event','save_pdf',{tool_name:'chord_charts'});
-    doc.save('chord-charts.pdf');
-  }
-  $('print').addEventListener('click', buildPdf);
+  $('print').addEventListener('click',function(){ gtag('event','save_pdf',{tool_name:'chord_charts'}); window.print(); });
   window.addEventListener('resize',fit);
 
   render();
