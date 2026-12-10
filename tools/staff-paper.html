@@ -81,7 +81,7 @@
       .config{width:100%;border-right:none;border-bottom:1px solid var(--border);max-height:46vh}
     }
     @media print{
-      nav,.config,.bar,.support-banner,.print-hint{display:none!important}
+      nav,.config,.bar,.support-banner{display:none!important}
       body{background:#fff!important}
       .main{background:#fff!important}
       .preview-area{padding:0!important;overflow:visible!important;display:block!important}
@@ -103,6 +103,8 @@
     .support-banner-cta:hover{background:var(--gold-lt);transform:translateY(-1px)}
   </style>
   <style id="page-style">@page{size:A4 portrait;margin:0}</style>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/svg2pdf.js@2.2.3/dist/svg2pdf.umd.min.js"></script>
 </head>
 <body>
   <script>if (window.self !== window.top) document.documentElement.classList.add('in-iframe');</script>
@@ -206,7 +208,6 @@
         <span class="meta" id="meta">A4 · portrait</span>
         <button class="print-btn" id="print">🖨 Print / Save PDF</button>
       </div>
-      <div class="print-hint" style="font-size:.72rem;color:var(--muted);padding:6px 14px 2px;opacity:.9">💡 Tip: for a clean sheet, in the print dialog set <b>Margins → None</b> and turn off <b>Headers &amp; footers</b>.</div>
       <div class="preview-area">
         <div class="page-scale" id="scale">
           <div class="page" id="page"></div>
@@ -304,7 +305,45 @@
   $('weight').addEventListener('input', function(){ state.weight=+this.value; $('weight-val').textContent=(+this.value).toFixed(2)+' mm'; render(); });
   $('margin').addEventListener('input', function(){ state.margin=+this.value; $('margin-val').textContent=this.value+' mm'; render(); });
   $('numbers').addEventListener('change', function(){ state.numbers=this.checked; render(); });
-  $('print').addEventListener('click', function(){ gtag('event','save_pdf',{tool_name:'staff_paper'}); window.print(); });
+  // ── PDF export (clean output: no browser headers/footers, baked-in branding) ──
+  var _logoData = null;
+  function loadLogo(){
+    return new Promise(function(res){
+      if (_logoData !== null) return res(_logoData);
+      var img = new Image();
+      img.onload = function(){
+        try { var cv=document.createElement('canvas'); cv.width=img.naturalWidth; cv.height=img.naturalHeight;
+          cv.getContext('2d').drawImage(img,0,0); _logoData = cv.toDataURL('image/png'); }
+        catch(e){ _logoData=''; }
+        res(_logoData);
+      };
+      img.onerror = function(){ _logoData=''; res(''); };
+      img.src = 'img/jm-watermark-logo.png';
+    });
+  }
+  async function addBrand(doc, W, H){
+    var data = await loadLogo();
+    var sz = 7;
+    if (data) { try { doc.addImage(data,'PNG',6,6,sz,sz); } catch(e){} }
+    try { doc.setFont('helvetica','bold'); } catch(e){}
+    doc.setFontSize(5);
+    doc.setTextColor(232,223,147);
+    doc.text('www.jumpmarkers.com', 6, 6+sz+2.3);
+  }
+  async function buildPdf(){
+    if (!(window.jspdf && window.jspdf.jsPDF)) { window.print(); return; }
+    var dim = pageDims(), W = dim[0], H = dim[1];
+    var doc = new window.jspdf.jsPDF({ unit:'mm', format:[W,H], orientation: W>H?'landscape':'portrait' });
+    var svgEl = $('page').querySelector('svg');
+    try {
+      if (typeof doc.svg === 'function') await doc.svg(svgEl, {x:0,y:0,width:W,height:H});
+      else await window.svg2pdf(svgEl, doc, {x:0,y:0,width:W,height:H});
+    } catch(e){ console.error('PDF export failed:', e); window.print(); return; }
+    await addBrand(doc, W, H);
+    gtag('event','save_pdf',{tool_name:'staff_paper'});
+    doc.save('staff-paper.pdf');
+  }
+  $('print').addEventListener('click', buildPdf);
   window.addEventListener('resize', fit);
 
   render();
