@@ -1,0 +1,17 @@
+# JumpMarkers
+
+> JumpMarkers is a free Chrome extension for saving YouTube bookmarks and timestamp markers (marcadores de YouTube, guardar momentos de YouTube), plus a set of free online music tools that run in the browser with no account and no download: an online metronome, guitar looper, guitar fretboard visualizer, chromatic tuner, printable staff paper maker, blank chord charts, and a chromatic harmonica chart. Herramientas musicales gratis en línea, sin registro.
+
+## Free music tools
+
+- [Free Online Metronome](https://jumpmarkers.com/tools/metronome.html): online metronome / metrónomo online gratis with BPM counter, tap tempo, click track, subdivisions and polyrhythms, for guitar, piano, drums and violin practice.
+- [Free Online Guitar Looper](https://jumpmarkers.com/tools/guitar-looper.html): loop pedal online / looper de guitarra online — record, layer and overdub loops in the browser, loop station simulator and backing track looper, no download.
+- [Guitar Fretboard Visualizer](https://jumpmarkers.com/tools/guitar-fretboard.html): fretboard notes chart, guitar neck diagram and scale finder — learn notes on the fretboard, pentatonic and modal scale patterns, CAGED system chart. Diagrama del mástil y escalas de guitarra.
+- [Free Printable Staff Paper Maker](https://jumpmarkers.com/tools/staff-paper.html): printable staff paper, blank sheet music, manuscript paper and guitar TAB paper as PDF; papel pautado, pentagramas para imprimir, partituras en blanco.
+- [Printable Blank Chord Charts](https://jumpmarkers.com/tools/chord-charts.html): blank guitar chord diagrams, chord box maker and printable chord chart templates (PDF), also for ukulele and bass; diagramas de acordes en blanco para imprimir.
+- [Armónica Cromática en C](https://jumpmarkers.com/tools/harmonica.html): chromatic harmonica chart — notas, escalas y arpegios de armónica cromática, harmonica note layout and scales.
+- [Free Online Guitar Tuner](https://jumpmarkers.com/tools/tuner.html): chromatic microphone tuner / afinador de guitarra online for guitar and bass, pitch detector in the browser.
+
+## Chrome extension
+
+- [JumpMarkers for Chrome](https://jumpmarkers.com/): YouTube bookmarks and timestamp markers extension — save YouTube timestamps with one keypress, organize them in folders, loop video sections; marcadores de YouTube y guardar momentos de videos.
