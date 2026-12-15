@@ -15,3 +15,7 @@
 ## Chrome extension
 
 - [JumpMarkers for Chrome](https://jumpmarkers.com/): YouTube bookmarks and timestamp markers extension — save YouTube timestamps with one keypress, organize them in folders, loop video sections; marcadores de YouTube y guardar momentos de videos.
+
+## Free desktop app
+
+- [DaRecordist — Free Screen & Audio Recorder for Windows](https://jumpmarkers.com/): record screen, a region or audio only with system sound plus up to 2 inputs; 3-channel mixer with live meters, multitrack export, on-screen keystrokes, countdown and auto-stop. Grabadora de pantalla y audio gratis para Windows, sonido del sistema y micrófono, exportación multipista.
