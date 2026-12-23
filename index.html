@@ -1210,6 +1210,9 @@
   }
   .gfv-promo:hover .gfv-promo-btn { gap: 12px; background: #e8c99e; }
   .gfv-promo-note { font-family: 'DM Mono', monospace; font-size: 11px; color: #7d7d86; }
+  .gfv-promo-note2 { margin-top: 10px; }
+  .gfv-promo-buy { font-family: 'DM Mono', monospace; font-size: 12.5px; color: #deb887; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .gfv-promo-buy:hover, .gfv-promo-buy:focus-visible { color: #fff; }
   .gfv-promo-shots { display: block; }
   .gfv-promo-shots img { cursor: zoom-in; }
   /* click the screenshot: it opens big, in the middle of the screen */
@@ -1243,7 +1246,7 @@
   <div class="section-tag">Premium Tools</div>
   <p>Desktop apps for deeper practice. One-time purchase.</p>
 </div>
-<a class="gfv-promo" href="https://buy.polar.sh/polar_cl_JysbbGaqbcRVQSzOgHkYXMLAzGL6ZqySSGAVq10FRDz" target="_blank" rel="noopener">
+<a class="gfv-promo" href="https://github.com/jumpmarkers/jumpmarkers-website/releases/download/gfv-v1.0.0/GuitarFretboardVisualizer-Setup-1.0.0.exe" download>
   <span class="gfv-promo-say">Guitar Fretboard<br>Visualizer<br>is an app now!<svg viewBox="0 0 20 40" aria-hidden="true">
     <path d="M13 1 C9 3 5 5 3 8 C8 10 15 11 15 14 C12 17 6 18 5 21 C9 24 16 24 15 28 C13 32 7 33 9 39"/>
   </svg></span>
@@ -1258,9 +1261,10 @@
       <span>Scale Patterns</span><span>Tempo Curve</span><span>Voicings &amp; inversions</span><span>Sight-reading practice</span><span>Rhythm-reading practice</span><span>Pages follow your loop</span><span>Page comparison</span><span>Left-handed</span><span>Pomodoro Timer</span><span>Custom shortcuts</span>
     </div>
     <div class="gfv-promo-row">
-      <span class="gfv-promo-btn">Get the app — $16.99 →</span>
-      <span class="gfv-promo-note">One-time purchase · Windows</span>
+      <span class="gfv-promo-btn">Try it free for 7 days →</span>
+      <span class="gfv-promo-buy" role="link" tabindex="0" data-href="https://buy.polar.sh/polar_cl_JysbbGaqbcRVQSzOgHkYXMLAzGL6ZqySSGAVq10FRDz">or buy it now — $16.99</span>
     </div>
+    <div class="gfv-promo-note gfv-promo-note2">Full app, no card needed · Windows</div>
   </div>
   <div class="gfv-promo-shots">
     <img src="assets/gfv-promo/full.webp" data-big="assets/gfv-promo/full-lg.webp" alt="Guitar Fretboard Visualizer App: fretboard, metronome and looper, with the Tempo Curve, harmonized chord charts, sight-reading, rhythm reading, playlist, tuner and Pomodoro windows" loading="lazy" width="1200" height="703">
@@ -1269,6 +1273,10 @@
 <script>
 (() => {   // Fred on the card: breathes and blinks like in the app, and every so often plays himself
   // the screenshot opens big instead of following the card's link
+  // "or buy it now" goes to the store instead of downloading the trial
+  const buy = document.querySelector('.gfv-promo-buy');
+  if (buy) { const go = e => { e.preventDefault(); e.stopPropagation(); window.open(buy.dataset.href, '_blank', 'noopener'); };
+    buy.addEventListener('click', go); buy.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); }); }
   const shot = document.querySelector('.gfv-promo-shots img');
   if (shot) shot.addEventListener('click', e => {
     e.preventDefault(); e.stopPropagation();
