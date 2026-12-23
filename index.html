@@ -107,6 +107,11 @@
   .nav-logo-img { width: 26px; height: 26px; display: block; flex-shrink: 0; }
   .nav-logo em { font-style: normal; color: var(--gold); }
   .nav-links { display: flex; gap: 28px; }
+  .nav-links a { white-space: nowrap; }
+  @media (min-width: 681px) { .nav-cta, .nav-logo { white-space: nowrap; flex-shrink: 0; } }
+  @media (min-width: 681px) and (max-width: 1120px) { .nav-links { gap: 18px; } }
+  @media (max-width: 1020px) { .nav-links a:is([href="#features"], [href="#how"], [href="#faq"]) { display: none; } }
+  @media (max-width: 800px) { .nav-links a[href="#pricing"] { display: none; } }
   .nav-links a {
     font-size: 13px; color: var(--muted);
     transition: color .15s; letter-spacing: .2px;
@@ -741,6 +746,7 @@
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
     <a href="#free-tools" style="color:var(--accent2)">Free Tools</a>
+    <a href="#premium-tools" style="color:var(--gold)">Premium Tools</a>
     <a href="#extensions" style="color:var(--gold)">Extensions</a>
   </div>
   <a class="nav-cta" href="https://chromewebstore.google.com/detail/jumpmarkers/mhoegmpedkbeokpldinhbnibikkkefjn" target="_blank">
@@ -1211,8 +1217,18 @@
   .gfv-promo:hover .gfv-promo-btn { gap: 12px; background: #e8c99e; }
   .gfv-promo-note { font-family: 'DM Mono', monospace; font-size: 11px; color: #7d7d86; }
   .gfv-promo-note2 { margin-top: 10px; }
-  .gfv-promo-buy { font-family: 'DM Mono', monospace; font-size: 12.5px; color: #deb887; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-  .gfv-promo-buy:hover, .gfv-promo-buy:focus-visible { color: #fff; }
+  /* the whole card is the buy link; the trial and the screenshot sit above it */
+  .gfv-promo { position: relative; }
+  .gfv-promo-btn::after { content: ''; position: absolute; inset: 0; border-radius: 14px; }
+  .gfv-promo-btn:focus-visible { outline: none; }
+  .gfv-promo-btn:focus-visible::after, .gfv-promo-try:focus-visible { outline: 3px solid #e8c99e; outline-offset: 3px; }
+  .gfv-promo-try {
+    position: relative; z-index: 1; display: inline-flex; padding: 8.5px 16px; border-radius: 8px;
+    border: 1.5px solid #deb887; background: rgba(222,184,135,.08); color: #deb887;
+    font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; transition: background .15s;
+  }
+  .gfv-promo-try:hover { background: rgba(222,184,135,.22); }
+  .gfv-promo-shots { position: relative; z-index: 1; }
   .gfv-promo-shots { display: block; }
   .gfv-promo-shots img { cursor: zoom-in; }
   /* click the screenshot: it opens big, in the middle of the screen */
@@ -1242,11 +1258,11 @@
   @media (prefers-reduced-motion: reduce) { .gfv-promo, .gfv-promo:hover { transform: none; } }
 </style>
 
-<div class="gfv-premium-head">
+<div class="gfv-premium-head" id="premium-tools">
   <div class="section-tag">Premium Tools</div>
   <p>Desktop apps for deeper practice. One-time purchase.</p>
 </div>
-<a class="gfv-promo" href="https://github.com/jumpmarkers/jumpmarkers-website/releases/download/gfv-v1.0.0/GuitarFretboardVisualizer-Setup-1.0.0.exe" download>
+<div class="gfv-promo">
   <span class="gfv-promo-say">Guitar Fretboard<br>Visualizer<br>is an app now!<svg viewBox="0 0 20 40" aria-hidden="true">
     <path d="M13 1 C9 3 5 5 3 8 C8 10 15 11 15 14 C12 17 6 18 5 21 C9 24 16 24 15 28 C13 32 7 33 9 39"/>
   </svg></span>
@@ -1261,22 +1277,18 @@
       <span>Scale Patterns</span><span>Tempo Curve</span><span>Voicings &amp; inversions</span><span>Sight-reading practice</span><span>Rhythm-reading practice</span><span>Pages follow your loop</span><span>Page comparison</span><span>Left-handed</span><span>Pomodoro Timer</span><span>Custom shortcuts</span>
     </div>
     <div class="gfv-promo-row">
-      <span class="gfv-promo-btn">Try it free for 7 days →</span>
-      <span class="gfv-promo-buy" role="link" tabindex="0" data-href="https://buy.polar.sh/polar_cl_JysbbGaqbcRVQSzOgHkYXMLAzGL6ZqySSGAVq10FRDz">or buy it now — $16.99</span>
+      <a class="gfv-promo-btn" href="https://buy.polar.sh/polar_cl_JysbbGaqbcRVQSzOgHkYXMLAzGL6ZqySSGAVq10FRDz" target="_blank" rel="noopener">Get the app — $16.99 →</a>
+      <a class="gfv-promo-try" href="https://github.com/jumpmarkers/jumpmarkers-website/releases/download/gfv-v1.0.0/GuitarFretboardVisualizer-Setup-1.0.0.exe" download onclick="try{typeof gtag==='function'&&gtag('event','tool_download',{tool_name:'gfv_trial',section:'premium_tools'})}catch(e){}">⬇ Try it free for 7 days</a>
     </div>
     <div class="gfv-promo-note gfv-promo-note2">Full app, no card needed · Windows</div>
   </div>
   <div class="gfv-promo-shots">
     <img src="assets/gfv-promo/full.webp" data-big="assets/gfv-promo/full-lg.webp" alt="Guitar Fretboard Visualizer App: fretboard, metronome and looper, with the Tempo Curve, harmonized chord charts, sight-reading, rhythm reading, playlist, tuner and Pomodoro windows" loading="lazy" width="1200" height="703">
   </div>
-</a>
+</div>
 <script>
 (() => {   // Fred on the card: breathes and blinks like in the app, and every so often plays himself
   // the screenshot opens big instead of following the card's link
-  // "or buy it now" goes to the store instead of downloading the trial
-  const buy = document.querySelector('.gfv-promo-buy');
-  if (buy) { const go = e => { e.preventDefault(); e.stopPropagation(); window.open(buy.dataset.href, '_blank', 'noopener'); };
-    buy.addEventListener('click', go); buy.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); }); }
   const shot = document.querySelector('.gfv-promo-shots img');
   if (shot) shot.addEventListener('click', e => {
     e.preventDefault(); e.stopPropagation();
@@ -1300,7 +1312,7 @@
   const alpha = !/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
   let vid = null, seen = false, busy = false;
   new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(fig);
-  sheet.decode().then(() => { draw(0); fig.append(cv); show(cv); fig.classList.add('live'); loop(); song(); }).catch(() => {});
+  sheet.decode().then(() => { draw(0); fig.append(cv); show(cv); fig.classList.add('live'); loop(); hello(); }).catch(() => {});
   let last = '';
   function loop() {
     setTimeout(async () => {
@@ -1314,15 +1326,25 @@
       draw(0); loop();
     }, 3500 + Math.random() * 4500);
   }
-  function song() {   // now and then (every 25-50 s while the card is on screen) he plays himself
+  function play() {   // his song, then back to standing there
+    busy = true; video().currentTime = 0;
+    vid.play().then(() => show(vid)).catch(() => { busy = false; song(); });
+  }
+  function video() {
+    if (vid) return vid;
+    vid = document.createElement('video'); vid.muted = true; vid.playsInline = true; vid.preload = 'auto'; vid.src = DIR + '/playing.webm'; fig.append(vid);
+    vid.addEventListener('ended', () => { busy = false; draw(0); show(cv); song(); });
+    return vid;
+  }
+  function hello() {   // he is already playing when the card comes into view (loaded a little before)
     if (!alpha) return;
-    setTimeout(() => {
-      if (!seen || document.hidden || busy) return song();
-      if (!vid) { vid = document.createElement('video'); vid.muted = true; vid.playsInline = true; vid.preload = 'auto'; vid.src = DIR + '/playing.webm'; fig.append(vid);
-        vid.addEventListener('ended', () => { busy = false; draw(0); show(cv); song(); }); }
-      busy = true; vid.currentTime = 0;
-      vid.play().then(() => show(vid)).catch(() => { busy = false; song(); });
-    }, 25000 + Math.random() * 25000);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return song();
+    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); video(); } }, { rootMargin: '900px 0px' }).observe(fig);
+    new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); play(); } }, { threshold: .5 }).observe(fig);
+  }
+  function song() {   // and again now and then (every 25-50 s while the card is on screen)
+    if (!alpha) return;
+    setTimeout(() => (!seen || document.hidden || busy ? song() : play()), 25000 + Math.random() * 25000);
   }
 })();
 </script>
@@ -1373,19 +1395,19 @@
   .reed-promo-buy { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .reed-promo-btn {
     display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px;
-    background: #c94300; color: #fff; text-decoration: none;
+    background: #2f7d46; color: #fff; text-decoration: none;
     font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; transition: gap .15s, background .15s;
   }
-  .reed-promo:hover .reed-promo-btn { gap: 12px; background: #b23a00; }
+  .reed-promo:hover .reed-promo-btn { gap: 12px; background: #25673a; }
   /* the trial's download: above the card's buy link */
   .reed-promo-try {
     position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 8.5px 16px; border-radius: 8px;
-    border: 1.5px solid #c94300; color: #b23a00; background: rgba(255,255,255,.6); text-decoration: none;
+    border: 1.5px solid #2f7d46; color: #25673a; background: rgba(255,255,255,.6); text-decoration: none;
     font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; transition: background .15s;
   }
   .reed-promo-try:hover { background: #fff; }
-  .reed-promo-try:focus-visible { outline: 3px solid #c94300; outline-offset: 3px; }
-  .reed-promo-btn:focus-visible::after { outline: 3px solid #c94300; outline-offset: 3px; }
+  .reed-promo-try:focus-visible { outline: 3px solid #2f7d46; outline-offset: 3px; }
+  .reed-promo-btn:focus-visible::after { outline: 3px solid #2f7d46; outline-offset: 3px; }
   .reed-promo-note { flex-basis: 100%; line-height: 1.55; font-family: 'DM Mono', monospace; font-size: 11px; color: #6f6252; }
   .reed-promo-shots { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .reed-promo-shots button { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: center; font: 400 10px/1.3 'DM Mono', monospace; color: #6f6252; }
