@@ -15,3 +15,9 @@
 ## Chrome extension
 
 - [JumpMarkers for Chrome](https://jumpmarkers.com/): YouTube bookmarks and timestamp markers extension — save YouTube timestamps with one keypress, organize them in folders, loop video sections; marcadores de YouTube y guardar momentos de videos.
+
+## Desktop apps for Windows
+
+- [Reed Transcriber](https://jumpmarkers.com/apps/reed-transcriber.html): harmonica transcription software / programa para transcribir armónica — slow down songs without changing pitch, loop phrases and see notes hole by hole on chromatic and diatonic harmonica, printable scales in 12 keys. $9.99 one-time, 7-day free trial, English and Spanish.
+
+- [Guitar Fretboard Visualizer App](https://jumpmarkers.com/apps/guitar-fretboard-visualizer.html): guitar and bass fretboard visualizer software for Windows / visualizador de diapasón de guitarra — 63 scales, modes, Drop 2 voicings, pages that turn with the metronome or your loop, multitrack looper, sight-reading practice, left-handed mode. $16.99 one-time, 7-day free trial.
